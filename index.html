@@ -84,11 +84,12 @@ function getParams() {
   };
 }
 
-// Data format: mesi separati da §, ogni mese = YYYYMM~c~p~b~w~e
-// Es: 202509~7~3~5~6~4§202510~8~4~6~7~5§...
+// Data format: mesi separati da virgola, ogni mese = YYYYMM~c~p~b~w~e
+// Es: 202509~7~3~5~6~4, 202510~8~4~6~7~5, ...
 function parseData(raw) {
   if (!raw) return [];
-  return raw.split('§').map(row => {
+  return raw.split(',').map(row => {
+    row = row.trim();
     const parts = row.split('~');
     if (parts.length < 6) return null;
     const meseID = parts[0]; // YYYYMM
