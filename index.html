@@ -56,12 +56,13 @@
 </div>
 
 <script>
+// agg: 'sum' = attivita cumulabili · 'max' = eventi (si mostra il picco)
 const METRICS = [
-  { key: 'c', label: 'Contatti', color: '#B8BCC8' },  // argento
-  { key: 'p', label: 'PM',       color: '#F97316' },  // arancio
-  { key: 'b', label: 'BBS',      color: '#3B82F6' },  // blu
-  { key: 'w', label: 'WES',      color: '#EF4444' },  // rosso
-  { key: 'e', label: 'CEP',      color: '#22C55E' },  // verde
+  { key: 'c', label: 'Contatti', color: '#B8BCC8', agg: 'sum' },  // argento
+  { key: 'p', label: 'PM',       color: '#F97316', agg: 'sum' },  // arancio
+  { key: 'b', label: 'BBS',      color: '#3B82F6', agg: 'max' },  // blu
+  { key: 'w', label: 'WES',      color: '#EF4444', agg: 'max' },  // rosso
+  { key: 'e', label: 'CEP',      color: '#22C55E', agg: 'max' },  // verde
 ];
 
 const MONTH_LABELS = {
@@ -152,12 +153,23 @@ function renderHeatmap(rows) {
 
 function renderSummary(rows) {
   document.getElementById('summary-container').innerHTML = METRICS.map(m => {
-    const tot = rows.reduce((s, r) => s + r[m.key], 0);
-    const avg = rows.length ? Math.round(tot / rows.length * 10) / 10 : 0;
+    let value, sub;
+    if (m.agg === 'max') {
+      // eventi: il totale non ha senso, si mostra il picco e il mese in cui e' avvenuto
+      let best = null;
+      rows.forEach(r => { if (!best || r[m.key] > best[m.key]) best = r; });
+      value = best ? best[m.key] : 0;
+      sub = value > 0 ? 'record ' + best.label : 'nessun dato';
+    } else {
+      const tot = rows.reduce((s, r) => s + r[m.key], 0);
+      const avg = rows.length ? Math.round(tot / rows.length * 10) / 10 : 0;
+      value = tot;
+      sub = '~' + avg + '/mese';
+    }
     return `<div class="summary-card">
-      <div class="summary-value" style="color:${m.color};">${tot}</div>
+      <div class="summary-value" style="color:${m.color};">${value}</div>
       <div class="summary-label">${m.label}</div>
-      <div class="summary-avg">~${avg}/mese</div>
+      <div class="summary-avg">${sub}</div>
     </div>`;
   }).join('');
 }
