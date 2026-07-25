@@ -7,38 +7,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
-  body{font-family:'Inter',system-ui,sans-serif;background:#0D0621;color:#fff;min-height:100vh;padding:24px 16px 40px;}
+  body{font-family:'Inter',system-ui,sans-serif;background:#0D0621;color:#fff;min-height:100vh;padding:20px 14px 32px;}
 
-  .header{margin-bottom:20px;}
+  .header{margin-bottom:18px;}
   .title{font-size:20px;font-weight:800;letter-spacing:-0.5px;color:#fff;}
-  .subtitle{font-size:12px;color:rgba(255,255,255,0.35);margin-top:3px;}
-  .user-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.55);margin-top:6px;}
+  .subtitle{font-size:12px;color:rgba(255,255,255,0.55);margin-top:3px;}
+  .user-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.8);margin-top:6px;}
 
-  .card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:20px 16px;}
+  .card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:18px 14px;}
 
-  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
   .legend-item{display:flex;align-items:center;gap:6px;}
-  .legend-dot{width:10px;height:10px;border-radius:3px;}
-  .legend-label{font-size:11px;font-weight:600;color:rgba(255,255,255,0.5);}
+  .legend-dot{width:11px;height:11px;border-radius:3px;}
+  .legend-label{font-size:12px;font-weight:700;color:rgba(255,255,255,0.85);}
 
   .grid-wrap{overflow-x:auto;}
-  .grid{display:grid;gap:4px;}
 
-  .month-row{display:flex;align-items:center;gap:4px;margin-bottom:4px;}
-  .month-label{font-size:10px;font-weight:600;color:rgba(255,255,255,0.3);width:30px;flex-shrink:0;text-align:right;}
+  .month-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+  .month-label{font-size:11px;font-weight:700;color:rgba(255,255,255,0.75);width:36px;flex-shrink:0;text-align:right;letter-spacing:0.2px;}
 
-  .metric-col-header{display:flex;gap:4px;margin-bottom:4px;padding-left:34px;}
-  .metric-header{font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);text-align:center;}
+  .metric-col-header{display:flex;gap:5px;margin-bottom:6px;padding-left:41px;}
+  .metric-header{font-size:11px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;text-align:center;}
 
-  .cell{border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:rgba(255,255,255,0.9);transition:all 0.2s;}
+  .cell{border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.6);}
+  .cell.zero{color:rgba(255,255,255,0.30);font-weight:600;font-size:12px;text-shadow:none;}
 
-  .no-data{text-align:center;padding:40px 20px;color:rgba(255,255,255,0.3);font-size:13px;}
-  .error{text-align:center;padding:40px 20px;color:#EF4444;font-size:13px;}
+  .no-data{text-align:center;padding:40px 20px;color:rgba(255,255,255,0.5);font-size:13px;}
 
-  .summary{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px;}
-  .summary-card{background:rgba(255,255,255,0.04);border-radius:12px;padding:10px 8px;text-align:center;}
-  .summary-value{font-size:16px;font-weight:800;margin-bottom:2px;}
-  .summary-label{font-size:9px;font-weight:600;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.5px;}
+  .summary{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px;}
+  .summary-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:10px 6px;text-align:center;}
+  .summary-value{font-size:18px;font-weight:800;margin-bottom:2px;}
+  .summary-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.4px;}
+  .summary-avg{font-size:9px;color:rgba(255,255,255,0.45);margin-top:2px;}
 </style>
 </head>
 <body>
@@ -50,25 +50,18 @@
 </div>
 
 <div class="card">
-  <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:#3B82F6;"></div><span class="legend-label">Contatti</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:#10B981;"></div><span class="legend-label">PM</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:#8B5CF6;"></div><span class="legend-label">BBS</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:#EF4444;"></div><span class="legend-label">WES</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;"></div><span class="legend-label">CEP</span></div>
-  </div>
-
-  <div id="heatmap-container"></div>
+  <div class="legend" id="legend-container"></div>
+  <div class="grid-wrap"><div id="heatmap-container"></div></div>
   <div class="summary" id="summary-container"></div>
 </div>
 
 <script>
 const METRICS = [
-  { key: 'c', label: 'Contatti', color: '#3B82F6' },
-  { key: 'p', label: 'PM',       color: '#10B981' },
-  { key: 'b', label: 'BBS',      color: '#8B5CF6' },
-  { key: 'w', label: 'WES',      color: '#EF4444' },
-  { key: 'e', label: 'CEP',      color: '#F59E0B' },
+  { key: 'c', label: 'Contatti', color: '#B8BCC8' },  // argento
+  { key: 'p', label: 'PM',       color: '#F97316' },  // arancio
+  { key: 'b', label: 'BBS',      color: '#3B82F6' },  // blu
+  { key: 'w', label: 'WES',      color: '#EF4444' },  // rosso
+  { key: 'e', label: 'CEP',      color: '#22C55E' },  // verde
 ];
 
 const MONTH_LABELS = {
@@ -78,23 +71,20 @@ const MONTH_LABELS = {
 
 function getParams() {
   const p = new URLSearchParams(window.location.search);
-  return {
-    data: p.get('data') || '',
-    nome: p.get('nome') || '',
-  };
+  return { data: p.get('data') || '', nome: p.get('nome') || '' };
 }
 
 // Data format: mesi separati da virgola, ogni mese = YYYYMM~c~p~b~w~e
-// Es: 202509~7~3~5~6~4, 202510~8~4~6~7~5, ...
 function parseData(raw) {
   if (!raw) return [];
   return raw.split(',').map(row => {
     row = row.trim();
     const parts = row.split('~');
     if (parts.length < 6) return null;
-    const meseID = parts[0]; // YYYYMM
+    const meseID = parts[0];
     const anno = meseID.substring(0,4);
     const mese = meseID.substring(4,6);
+    if (!MONTH_LABELS[mese]) return null;
     return {
       meseID,
       label: MONTH_LABELS[mese] + ' ' + anno.substring(2),
@@ -107,17 +97,24 @@ function parseData(raw) {
   }).filter(Boolean);
 }
 
-function getMaxVal(rows) {
-  let max = 1;
-  rows.forEach(r => {
-    METRICS.forEach(m => { if (r[m.key] > max) max = r[m.key]; });
+// Normalizzazione PER COLONNA: ogni KPI ha la sua scala
+function getMaxByMetric(rows) {
+  const max = {};
+  METRICS.forEach(m => {
+    max[m.key] = rows.reduce((s, r) => Math.max(s, r[m.key]), 0) || 1;
   });
   return max;
 }
 
 function cellSize() {
-  const available = Math.min(window.innerWidth - 32 - 16 - 34, 400);
-  return Math.floor((available - 4*4) / 5);
+  const available = Math.min(window.innerWidth - 28 - 28 - 41, 460);
+  return Math.max(44, Math.floor((available - 4*5) / 5));
+}
+
+function renderLegend() {
+  document.getElementById('legend-container').innerHTML = METRICS.map(m =>
+    `<div class="legend-item"><div class="legend-dot" style="background:${m.color};"></div><span class="legend-label">${m.label}</span></div>`
+  ).join('');
 }
 
 function renderHeatmap(rows) {
@@ -127,50 +124,42 @@ function renderHeatmap(rows) {
     return;
   }
 
-  const maxVal = getMaxVal(rows);
+  const maxBy = getMaxByMetric(rows);
   const cs = cellSize();
 
-  // Header metriche
   let html = '<div class="metric-col-header">';
   METRICS.forEach(m => {
-    html += `<div class="metric-header" style="width:${cs}px;flex-shrink:0;">${m.label}</div>`;
+    html += `<div class="metric-header" style="width:${cs}px;flex-shrink:0;color:${m.color};">${m.label}</div>`;
   });
   html += '</div>';
 
-  // Righe mesi
   rows.forEach(row => {
-    html += `<div class="month-row">`;
-    html += `<div class="month-label">${row.label}</div>`;
+    html += `<div class="month-row"><div class="month-label">${row.label}</div>`;
     METRICS.forEach(m => {
       const val = row[m.key];
-      const alpha = val === 0 ? 0.06 : 0.12 + (val / maxVal) * 0.82;
-      const showVal = val > 0;
+      // soglia minima alta: anche il valore 1 resta ben leggibile
+      const alpha = val === 0 ? 0.08 : 0.40 + (val / maxBy[m.key]) * 0.55;
       const bg = hexToRgba(m.color, alpha);
-      const border = hexToRgba(m.color, Math.min(alpha + 0.2, 0.6));
-      html += `<div class="cell" style="width:${cs}px;height:${cs}px;background:${bg};border:1px solid ${border};flex-shrink:0;">${showVal ? val : ''}</div>`;
+      const border = hexToRgba(m.color, val === 0 ? 0.20 : 0.85);
+      html += `<div class="cell${val === 0 ? ' zero' : ''}" style="width:${cs}px;height:${cs}px;background:${bg};border:1.5px solid ${border};flex-shrink:0;">${val}</div>`;
     });
     html += '</div>';
   });
 
   container.innerHTML = html;
-
-  // Summary totali
   renderSummary(rows);
 }
 
 function renderSummary(rows) {
-  const container = document.getElementById('summary-container');
-  let html = '';
-  METRICS.forEach(m => {
+  document.getElementById('summary-container').innerHTML = METRICS.map(m => {
     const tot = rows.reduce((s, r) => s + r[m.key], 0);
     const avg = rows.length ? Math.round(tot / rows.length * 10) / 10 : 0;
-    html += `<div class="summary-card">
+    return `<div class="summary-card">
       <div class="summary-value" style="color:${m.color};">${tot}</div>
       <div class="summary-label">${m.label}</div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.25);margin-top:2px;">~${avg}/mese</div>
+      <div class="summary-avg">~${avg}/mese</div>
     </div>`;
-  });
-  container.innerHTML = html;
+  }).join('');
 }
 
 function hexToRgba(hex, alpha) {
@@ -180,12 +169,23 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
 }
 
+function safeDecode(s) {
+  try { return decodeURIComponent(s); } catch (e) { return s; }
+}
+
 // Init
 const { data, nome } = getParams();
-if (nome) document.getElementById('user-label').textContent = '👤 ' + decodeURIComponent(nome);
+if (nome) document.getElementById('user-label').textContent = '👤 ' + safeDecode(nome);
 
-const rows = parseData(decodeURIComponent(data));
-renderHeatmap(rows);
+renderLegend();
+let rowsData = parseData(safeDecode(data));
+renderHeatmap(rowsData);
+
+let rt;
+window.addEventListener('resize', () => {
+  clearTimeout(rt);
+  rt = setTimeout(() => renderHeatmap(rowsData), 150);
+});
 </script>
 </body>
 </html>
